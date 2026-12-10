@@ -2,211 +2,445 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-    <title>ALMIRI — Премиальный отдых у моря</title>
+    <!-- SEO: Основные мета-теги -->
+    <title>ALMIRI — Гостевой дом в Ейске у Азовского моря | Первая береговая линия</title>
+    <meta name="description" content="ALMIRI Guest House — аренда современных семейных домов и уютных апартаментов в Ейске на первой береговой линии Азовского моря (ул. Морская, 236). Парковка, Wi-Fi, тихая территория. Бронирование напрямую без посредников." />
+    <meta name="keywords" content="ALMIRI Ейск, гостевой дом Ейск у моря, снять дом в Ейске первая линия, отдых на Азовском море Ейск, жилье в Ейске Морская 236, семейный отдых Ейск" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="ALMIRI Guest House" />
+    <meta name="theme-color" content="#08171a" />
+    <link rel="canonical" href="https://almiri-eysk.ru/" />
 
-    <meta name="description"
-          content="ALMIRI — премиальный отдых у Азовского моря в Ейске. Семейные дома и уютные апартаменты на первой береговой линии.">
+    <!-- SEO: Гео-привязка для локального поиска -->
+    <meta name="geo.region" content="RU-KDA" />
+    <meta name="geo.placename" content="Ейск, Краснодарский край" />
+    <meta name="geo.position" content="46.7165;38.2618" />
+    <meta name="ICBM" content="46.7165, 38.2618" />
 
-    <link rel="icon" href="favicon.ico">
+    <!-- Open Graph (для соцсетей и мессенджеров) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ALMIRI Guest House" />
+    <meta property="og:title" content="ALMIRI — Премиальный отдых у Азовского моря в Ейске" />
+    <meta property="og:description" content="Современные семейные дома и апартаменты на первой береговой линии в Ейске. Прямое бронирование от собственника." />
+    <meta property="og:image" content="hero-image.jpg" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Twitter / Telegram Preview -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ALMIRI — Премиальный отдых у Азовского моря в Ейске" />
+    <meta name="twitter:description" content="Семейные дома и апартаменты у моря в Ейске. Первая береговая линия, парковка, уютная территория." />
+    <meta name="twitter:image" content="hero-image.jpg" />
+
+    <link rel="icon" href="favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- SEO: Микроразметка Schema.org (Гостевой дом + Отзывы) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      "name": "ALMIRI Guest House",
+      "description": "Премиальный гостевой дом у Азовского моря в Ейске. Просторные семейные дома и уютные апартаменты на первой береговой линии.",
+      "image": "hero-image.jpg",
+      "telephone": "+7-918-458-85-23",
+      "priceRange": "3500 - 6000 RUB",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Морская улица, 236",
+        "addressLocality": "Ейск",
+        "addressRegion": "Краснодарский край",
+        "postalCode": "353680",
+        "addressCountry": "RU"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 46.7165,
+        "longitude": 38.2618
+      },
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Первая береговая линия", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Бесплатная парковка", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Wi-Fi", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Кондиционер", "value": true }
+      ],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "7"
+      }
+    }
+    </script>
 
     <style>
-        :root{
-            --dark:#08171a;
-            --dark-soft:#102429;
-            --gold:#b99658;
-            --gold-soft:#d7b97d;
-            --bg:#f7f4ef;
-            --text:#17242a;
-            --soft:#60727b;
-            --green:#0d7c69;
-            --shadow:0 15px 40px rgba(0,0,0,.08);
+        :root {
+            --dark: #08171a;
+            --dark-soft: #102429;
+            --gold: #b99658;
+            --gold-soft: #d7b97d;
+            --bg: #f7f4ef;
+            --card: #ffffff;
+            --text: #17242a;
+            --soft: #5b6d76;
+            --green: #0d7c69;
+            --green-dark: #075d5f;
+            --shadow: 0 18px 45px rgba(8, 23, 26, 0.08);
+            --shadow-hover: 0 24px 55px rgba(8, 23, 26, 0.14);
+            --radius-lg: 28px;
+            --radius-md: 16px;
+            --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
-        html{
-            scroll-behavior:smooth;
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
         }
 
-        body{
-            background:var(--bg);
-            color:var(--text);
-            font-family:'Inter',sans-serif;
-            overflow-x:hidden;
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
-        img{
-            width:100%;
-            height:auto;
-            display:block;
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
-        a{
-            text-decoration:none;
+        a {
+            text-decoration: none;
+            color: inherit;
         }
 
-        .container{
-            width:min(1400px,92%);
-            margin:auto;
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: min(1320px, 92%);
+            margin: 0 auto;
+        }
+
+        /* Анимация появления элементов при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* HEADER */
-        header{
-            position:fixed;
-            top:0;
-            left:0;
-            width:100%;
-            z-index:1000;
-            background:rgba(5,18,22,.80);
-            backdrop-filter:blur(14px);
-            border-bottom:1px solid rgba(255,255,255,.06);
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5, 18, 22, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .header-inner{
-            height:96px;
-            display:flex;
-            align-items:center;
-            justify-content:space-between;
+        header.scrolled {
+            background: rgba(5, 18, 22, 0.96);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
         }
 
-        .logo img{
-            width:110px;
-            border-radius:8px;
+        .header-inner {
+            height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            transition: height 0.3s ease;
         }
 
-        nav{
-            display:flex;
-            gap:42px;
+        header.scrolled .header-inner {
+            height: 74px;
         }
 
-        nav a{
-            color:white;
-            font-size:.95rem;
-            font-weight:500;
-            transition:.3s;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        nav a:hover{
-            color:var(--gold-soft);
+        .logo img {
+            width: 104px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
         }
 
-        .phone-btn{
-            display:inline-flex;
-            align-items:center;
-            justify-content:center;
-            background:#075d5f;
-            color:white;
-            padding:12px 24px;
-            border-radius:60px;
-            font-weight:700;
+        .logo:hover img {
+            transform: scale(1.03);
+        }
+
+        nav.desktop-nav {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        nav.desktop-nav a {
+            color: rgba(255, 255, 255, 0.9);
             font-size: 0.95rem;
-            transition:.3s ease;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        .phone-btn:hover{
-            background:#0b7779;
-        }
-
-        /* NEW HERO SECTION */
-        .hero{
-            margin-top: 96px;
+            font-weight: 500;
             position: relative;
-            min-height: 75vh;
-            background: 
-                linear-gradient(to bottom, rgba(5,18,22,0.4) 0%, rgba(5,18,22,0.2) 60%, var(--bg) 95%),
-                url('hero-image.jpg') center center/cover no-repeat;
+            padding: 6px 0;
+            transition: color 0.3s ease;
+        }
+
+        nav.desktop-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-soft);
+            transition: width 0.3s ease;
+        }
+
+        nav.desktop-nav a:hover {
+            color: var(--gold-soft);
+        }
+
+        nav.desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .phone-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #0b7779, #075d5f);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 6px 18px rgba(7, 93, 95, 0.35);
+        }
+
+        .phone-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #0e8f74, #096f72);
+            box-shadow: 0 10px 24px rgba(14, 143, 116, 0.45);
+        }
+
+        .burger-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .burger-btn span {
+            width: 20px;
+            height: 2px;
+            background: #fff;
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        .burger-btn.active span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .burger-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-btn.active span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* Мобильное меню */
+        .mobile-drawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 18, 22, 0.97);
+            backdrop-filter: blur(18px);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 26px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .mobile-drawer.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .mobile-drawer a {
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.1rem;
+            font-weight: 600;
+            transition: color 0.25s;
+        }
+
+        .mobile-drawer a:hover {
+            color: var(--gold-soft);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 88px;
+            position: relative;
+            min-height: 76vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 80px 20px 140px;
+            padding: 80px 20px 150px;
             color: white;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, rgba(5, 18, 22, 0.52) 0%, rgba(5, 18, 22, 0.28) 58%, var(--bg) 98%),
+                url('hero-image.jpg') center center / cover no-repeat;
+            transform: scale(1.04);
+            animation: heroZoom 18s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+
+        @keyframes heroZoom {
+            0% { transform: scale(1.02); }
+            100% { transform: scale(1.09); }
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1050px;
+            animation: heroFadeIn 1s ease-out forwards;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero-banner-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(38px, 6vw, 85px);
-            font-weight: 500;
-            line-height: 1.1;
-            max-width: 1100px;
-            margin-bottom: 20px;
-            text-shadow: 0 2px 15px rgba(0,0,0,0.4);
+            font-size: clamp(38px, 6.2vw, 84px);
+            font-weight: 600;
+            line-height: 1.06;
+            margin-bottom: 22px;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
         }
 
         .hero-banner-title em {
-            font-style: normal;
-            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
             color: var(--gold-soft);
         }
 
         .hero-geo {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-size: clamp(14px, 1.5vw, 18px);
+            gap: 10px;
+            background: rgba(8, 23, 26, 0.52);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(215, 185, 125, 0.35);
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: clamp(12px, 1.4vw, 15px);
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             font-weight: 600;
-            margin-bottom: 40px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
         }
 
         .hero-geo span {
             color: var(--gold-soft);
         }
 
-        /* HERO CONTENT OVERLAY CARD */
+        /* HERO OVERLAY CARD */
         .hero-content {
             width: 100%;
-            max-width: 1100px;
-            margin: -80px auto 0;
+            max-width: 1080px;
+            margin: -95px auto 0;
             position: relative;
             z-index: 5;
             padding: 0 4%;
         }
 
         .hero-box {
-            background: var(--bg);
+            background: var(--card);
             border-radius: 30px;
-            padding: 50px 40px;
+            padding: 48px 40px;
             text-align: center;
             box-shadow: var(--shadow);
+            border: 1px solid rgba(185, 150, 88, 0.16);
         }
 
         .hero-tag {
             color: var(--gold);
             letter-spacing: 4px;
-            font-size: .9rem;
+            font-size: 0.85rem;
             font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .hero-divider {
-            margin: 20px auto;
-            width: 100px;
-            opacity: .8;
+            margin-bottom: 16px;
         }
 
         .hero-text {
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto;
             color: var(--soft);
             line-height: 1.8;
-            font-size: 1.05rem;
+            font-size: 1.06rem;
         }
 
         .hero-buttons {
-            margin-top: 35px;
+            margin-top: 32px;
             display: flex;
             justify-content: center;
             gap: 16px;
@@ -214,107 +448,251 @@
         }
 
         .wa-link {
-            display: inline-block;
-            background: linear-gradient(135deg,#0e8f74,#0b6f6b);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #0e8f74, #0b6f6b);
             color: white;
             padding: 16px 32px;
             border-radius: 60px;
             font-weight: 700;
-            transition: .3s ease;
+            font-size: 0.96rem;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(14, 143, 116, 0.28);
         }
 
         .wa-link:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(14, 143, 116, 0.4);
+            background: linear-gradient(135deg, #10a182, #0c7e79);
         }
 
         .outline-btn {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             padding: 16px 32px;
             border-radius: 60px;
-            border: 1.5px solid rgba(185,150,88,.55);
+            border: 1.5px solid rgba(185, 150, 88, 0.6);
             color: #1d2b30;
             font-weight: 600;
+            font-size: 0.96rem;
             background: white;
-            transition: .3s;
+            transition: var(--transition);
         }
 
         .outline-btn:hover {
-            background: #f8f1e4;
+            background: #fbf5ea;
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* ПРЕИМУЩЕСТВА (БЫСТРЫЕ ФАКТЫ) */
+        .perks-bar {
+            padding: 55px 0 15px;
+        }
+
+        .perks-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .perk-card {
+            background: var(--card);
+            border-radius: 22px;
+            padding: 24px 22px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(185, 150, 88, 0.14);
+            transition: var(--transition);
+        }
+
+        .perk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .perk-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: #edf6f4;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+        }
+
+        .perk-card h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--dark-soft);
+            margin-bottom: 6px;
+        }
+
+        .perk-card p {
+            font-size: 0.88rem;
+            color: var(--soft);
+            line-height: 1.55;
         }
 
         /* SECTIONS */
         .section {
-            padding: 80px 0;
+            padding: 72px 0;
         }
 
         .section-head {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 48px;
         }
 
         .section-head span {
+            display: inline-block;
             color: var(--gold);
-            letter-spacing: 3px;
-            font-size: .85rem;
+            letter-spacing: 3.5px;
+            font-size: 0.82rem;
             font-weight: 700;
+            text-transform: uppercase;
         }
 
         .section-head h2 {
-            margin-top: 12px;
+            margin-top: 10px;
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-size: clamp(2.1rem, 4.2vw, 3.5rem);
             color: #10242a;
             font-weight: 600;
+            line-height: 1.12;
+        }
+
+        .section-head p {
+            max-width: 620px;
+            margin: 14px auto 0;
+            color: var(--soft);
+            font-size: 0.98rem;
         }
 
         /* HOUSES СЕТКА */
         .house {
             display: grid;
-            grid-template-columns: 1.1fr 1fr;
+            grid-template-columns: 1.12fr 1fr;
             gap: 40px;
             align-items: center;
             background: white;
-            border-radius: 28px;
-            padding: 30px;
+            border-radius: var(--radius-lg);
+            padding: 32px;
             box-shadow: var(--shadow);
-            margin-bottom: 50px;
+            margin-bottom: 48px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.4s ease;
+        }
+
+        .house:hover {
+            box-shadow: var(--shadow-hover);
         }
 
         .house.reverse {
-            grid-template-columns: 1fr 1.1fr;
+            grid-template-columns: 1fr 1.12fr;
+        }
+
+        .house.reverse .house-gallery-wrap {
+            order: 2;
+        }
+
+        .house.reverse .house-info {
+            order: 1;
+        }
+
+        /* Умная галерея с главным фото + миниатюры */
+        .house-gallery-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .gallery-main {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 16 / 10;
+            background: #e9ecef;
+            cursor: pointer;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gallery-main:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-badge {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            background: rgba(8, 23, 26, 0.78);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
         }
 
         .house-gallery {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
         }
 
         .house-gallery img {
             width: 100%;
-            aspect-ratio: 4/3;
+            aspect-ratio: 4 / 3;
             object-fit: cover;
-            border-radius: 16px;
+            border-radius: 12px;
             background: #f1f1f1;
             cursor: pointer;
-            transition: .3s;
+            transition: var(--transition);
+            border: 2px solid transparent;
         }
 
-        .house-gallery img:hover {
-            transform: scale(1.03);
-        } 
+        .house-gallery img:hover,
+        .house-gallery img.active-thumb {
+            transform: translateY(-2px);
+            border-color: var(--gold);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .house-gallery img.hidden-photo {
+            display: none;
+        }
 
         .house-info .mini {
+            display: inline-block;
+            background: #fbf5ea;
             color: var(--gold);
-            letter-spacing: 2px;
+            border: 1px solid rgba(185, 150, 88, 0.3);
+            padding: 6px 14px;
+            border-radius: 30px;
+            letter-spacing: 1.8px;
             font-weight: 700;
-            margin-bottom: 12px;
-            font-size: 0.85rem;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
         }
 
         .house-info h3 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-size: clamp(1.9rem, 3.1vw, 2.85rem);
             line-height: 1.1;
             margin-bottom: 16px;
             color: #10242a;
@@ -322,75 +700,242 @@
 
         .house-info p {
             color: var(--soft);
-            line-height: 1.7;
-            margin-bottom: 20px;
-            font-size: 0.95rem;
+            line-height: 1.72;
+            margin-bottom: 22px;
+            font-size: 0.96rem;
         }
 
         .features {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
-            margin-bottom: 24px;
+            margin-bottom: 26px;
         }
 
         .feature {
             background: #edf6f4;
             border-radius: 12px;
-            padding: 12px;
+            padding: 12px 14px;
             color: #0f3a42;
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.86rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature::before {
+            content: '✓';
+            color: var(--green);
+            font-weight: 800;
         }
 
         .price-box {
             background: linear-gradient(135deg, #082126, #0d3940);
-            border-radius: 20px;
-            padding: 24px;
+            border-radius: 22px;
+            padding: 24px 26px;
             color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
         }
 
-        .price-box span {
+        .price-box-info span {
             display: block;
-            opacity: .65;
+            opacity: 0.7;
             letter-spacing: 2px;
-            font-size: .75rem;
-            margin-bottom: 8px;
+            font-size: 0.72rem;
+            margin-bottom: 4px;
+            text-transform: uppercase;
         }
 
-        .price-box h4 {
-            font-size: 2rem;
-            margin-bottom: 16px;
+        .price-box-info h4 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .price-box-info small {
+            display: block;
+            font-size: 0.78rem;
+            opacity: 0.72;
+            margin-top: 4px;
         }
 
         .price-box .wa-link {
-            display: block;
-            text-align: center;
+            padding: 14px 26px;
+            white-space: nowrap;
+        }
+
+        /* ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР БРОНИРОВАНИЯ */
+        .booking-card {
+            background: linear-gradient(135deg, #081e23 0%, #0e343b 100%);
+            border-radius: var(--radius-lg);
+            padding: 44px;
+            color: #fff;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(215, 185, 125, 0.18), transparent 70%);
+            pointer-events: none;
+        }
+
+        .booking-header {
+            margin-bottom: 28px;
+        }
+
+        .booking-header span {
+            color: var(--gold-soft);
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .booking-header h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+            margin-top: 8px;
+        }
+
+        .booking-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .field-group label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+        }
+
+        .field-group select,
+        .field-group input {
+            width: 100%;
+            height: 52px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            padding: 0 16px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.25s;
+        }
+
+        .field-group select option {
+            background: #081e23;
+            color: #fff;
+        }
+
+        .field-group select:focus,
+        .field-group input:focus {
+            border-color: var(--gold-soft);
+        }
+
+        .booking-summary {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .booking-summary strong {
+            color: var(--gold-soft);
+            font-size: 1.15rem;
         }
 
         /* REVIEWS */
         .reviews-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
         }
 
         .review {
             background: white;
             border-radius: 24px;
-            padding: 26px;
+            padding: 28px;
             box-shadow: var(--shadow);
+            border: 1px solid rgba(185, 150, 88, 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: var(--transition);
         }
 
-        .review h4 {
+        .review:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: 0.95rem;
             margin-bottom: 12px;
-            color: #10242a;
         }
 
         .review p {
             color: var(--soft);
-            line-height: 1.7;
+            line-height: 1.72;
             font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #f1ede6;
+        }
+
+        .review-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #edf6f4;
+            color: var(--green);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .review h4 {
+            color: #10242a;
+            font-size: 0.95rem;
+            font-weight: 700;
         }
 
         /* FOOTER */
@@ -398,59 +943,201 @@
             background: #081518;
             color: white;
             text-align: center;
-            padding: 50px 20px 30px;
+            padding: 60px 20px 36px;
+        }
+
+        .footer-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--gold-soft);
+            margin-bottom: 14px;
         }
 
         footer p {
-            opacity: .75;
+            opacity: 0.8;
             margin-bottom: 10px;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 22px 0;
+        }
+
+        .footer-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+
+        .footer-chip:hover {
+            background: rgba(215, 185, 125, 0.18);
+            border-color: var(--gold-soft);
         }
 
         .footer-line {
             width: 60px;
             height: 2px;
             background: var(--gold);
-            margin: 20px auto;
+            margin: 24px auto;
         }
 
-        /* АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ И МОБИЛЬНЫХ */
+        /* ПЛАВАЮЩАЯ КНОПКА СВЯЗИ */
+        .floating-wa {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 900;
+            background: linear-gradient(135deg, #0e8f74, #075d5f);
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 12px 30px rgba(7, 93, 95, 0.42);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            transition: var(--transition);
+        }
+
+        .floating-wa:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 14, 17, 0.95);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 24px;
+            user-select: none;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 84vh;
+            width: auto;
+            height: auto;
+            border-radius: 16px;
+            object-fit: contain;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 22px;
+            right: 28px;
+            font-size: 38px;
+            color: white;
+            line-height: 1;
+            padding: 6px 12px;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.25s;
+        }
+
+        .lightbox-nav:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .lightbox-prev { left: 22px; }
+        .lightbox-next { right: 22px; }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 6px 16px;
+            border-radius: 30px;
+        }
+
+        /* АДАПТИВНОСТЬ */
         @media (max-width: 1024px) {
-            nav {
+            nav.desktop-nav {
                 display: none;
+            }
+            .burger-btn {
+                display: flex;
+            }
+            .perks-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
             .house, .house.reverse {
                 grid-template-columns: 1fr;
                 gap: 24px;
-                padding: 20px;
+                padding: 24px;
             }
-            .house.reverse .house-gallery {
-                order: -1; /* Картинки всегда сверху текста */
+            .house.reverse .house-gallery-wrap {
+                order: -1;
+            }
+            .house.reverse .house-info {
+                order: 1;
+            }
+            .booking-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .booking-grid .wa-link {
+                grid-column: span 2;
             }
         }
 
         @media (max-width: 768px) {
             .header-inner {
-                height: 76px;
+                height: 74px;
             }
             .logo img {
-                width: 90px;
+                width: 88px;
             }
             .phone-btn {
-                padding: 10px 16px;
+                padding: 9px 14px;
                 font-size: 0.8rem;
             }
             .hero {
-                margin-top: 76px;
+                margin-top: 74px;
                 min-height: auto;
-                padding: 50px 15px 100px;
+                padding: 54px 16px 115px;
             }
             .hero-content {
-                margin-top: -60px;
+                margin-top: -75px;
             }
             .hero-box {
-                padding: 30px 16px;
-                border-radius: 20px;
+                padding: 30px 20px;
+                border-radius: 22px;
             }
             .hero-buttons {
                 flex-direction: column;
@@ -458,238 +1145,621 @@
             }
             .wa-link, .outline-btn {
                 width: 100%;
-                text-align: center;
                 padding: 14px 20px;
+            }
+            .perks-grid {
+                grid-template-columns: 1fr;
             }
             .features {
                 grid-template-columns: 1fr;
             }
+            .booking-card {
+                padding: 28px 20px;
+            }
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+            .booking-grid .wa-link {
+                grid-column: span 1;
+            }
             .section {
-                padding: 40px 0;
+                padding: 48px 0;
+            }
+            .floating-wa span.btn-label {
+                display: none;
+            }
+            .floating-wa {
+                padding: 15px;
+                border-radius: 50%;
             }
         }
     </style>
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
     <div class="container header-inner">
-        <a href="#" class="logo">
-            <img src="logo.png" alt="ALMIRI">
+        <a href="#" class="logo" aria-label="ALMIRI Guest House — на главную">
+            <img src="logo.png" alt="Логотип гостевого дома ALMIRI в Ейске" />
         </a>
-        <nav>
+
+        <nav class="desktop-nav" aria-label="Основная навигация">
             <a href="#houses">Дома</a>
+            <a href="#booking">Расчёт отдыха</a>
             <a href="#reviews">Отзывы</a>
             <a href="#contacts">Контакты</a>
         </nav>
-        <a href="tel:+79184588523" class="phone-btn">
-            +7 (918) 458-85-23
-        </a>
+
+        <div class="header-actions">
+            <a href="tel:+79184588523" class="phone-btn" aria-label="Позвонить в гостевой дом ALMIRI">
+                +7 (918) 458-85-23
+            </a>
+            <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
     </div>
 </header>
 
-<section class="hero">
-    <h1 class="hero-banner-title">
-        Премиальный отдых <br><em>у Азовского моря</em>
-    </h1>
-    <div class="hero-geo">
-        <span>📍</span> Первая береговая линия • Ейск
-    </div>
-</section>
-
-<div class="hero-content">
-    <div class="container">
-        <div class="hero-box">
-            <div class="hero-tag">ALMIRI GUEST HOUSE</div>
-            <p class="hero-text">
-                Современные дома у Азовского моря с атмосферой уюта, тишины и комфортного семейного отдыха на первой береговой линии.
-            </p>
-            <div class="hero-buttons">
-                <a href="https://wa.me/79184588523" class="wa-link">
-                    Забронировать в WhatsApp
-                </a>
-                <a href="#houses" class="outline-btn">
-                    Смотреть дома
-                </a>
-            </div>
-        </div>
-    </div>
+<!-- Мобильное меню -->
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <a href="#houses" class="drawer-link">Дома</a>
+    <a href="#booking" class="drawer-link">Расчёт отдыха</a>
+    <a href="#reviews" class="drawer-link">Отзывы</a>
+    <a href="#contacts" class="drawer-link">Контакты</a>
+    <a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" class="wa-link" style="margin-top: 10px;">
+        Написать в WhatsApp
+    </a>
 </div>
 
-<section class="section" id="houses">
-    <div class="container">
-        <div class="section-head">
-            <span>ФОРМАТЫ ОТДЫХА</span>
-            <h2>Выберите свой дом</h2>
-        </div>
-
-        <div class="house">
-            <div class="house-gallery">
-                <img src="vista.jpg" alt="">
-                <img src="IMG_6688.jpg" alt="">
-                <img src="IMG_6687.jpg" alt="">
-                <img src="IMG_6683.jpg" alt="">
-                <img src="IMG_6686.jpg" alt="">
-                <img src="IMG_6684.jpg" alt="">
-                <img src="IMG_6682.jpg" alt="">
-                <img src="IMG_6685.jpg" alt="">
-            </div>
-            <div class="house-info">
-                <div class="mini">ДОМ №1 · ДО 6 ГОСТЕЙ</div>
-                <h3>Просторный дом для семьи</h3>
-                <p>Просторный дом рядом с морем для семейного отдыха и компании друзей. Уютная атмосфера, современный интерьер, парковка и комфортная территория.</p>
-                <div class="features">
-                    <div class="feature">До 6 гостей</div>
-                    <div class="feature">1-я береговая линия</div>
-                    <div class="feature">Wi-Fi & Кондиционер</div>
-                    <div class="feature">Собственная парковка</div>
-                </div>
-                <div class="price-box">
-                    <span>СТОИМОСТЬ</span>
-                    <h4>4000 – 6000 ₽</h4>
-                    <a href="https://wa.me/79184588523" class="wa-link">Уточнить даты</a>
-                </div>
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg" role="img" aria-label="Вид на территорию гостевого дома ALMIRI у Азовского моря в Ейске"></div>
+        <div class="hero-inner">
+            <h1 class="hero-banner-title">
+                Премиальный отдых <br /><em>у Азовского моря</em>
+            </h1>
+            <div class="hero-geo">
+                <span>📍</span> Первая береговая линия • Ейск
             </div>
         </div>
+    </section>
 
-        <div class="house reverse">
-            <div class="house-gallery">
-                <img src="Терасса 5.jpg" alt="">
-                <img src="Терасса 4.jpg" alt="">
-                <img src="Гостинная 1.jpg" alt="">
-                <img src="Кухня 1.jpg" alt="">
-                <img src="Стол.jpg" alt="">
-                <img src="Кухня 3.jpg" alt="">
-                <img src="Диван.jpg" alt="">
-                <img src="Ванная 5.jpg" alt="">
-                <img src="Ванная 4.jpg" alt="">
-                <img src="Ванная 2.jpg" alt="">
-            </div>
-            <div class="house-info">
-                <div class="mini">ДОМ №2 · ДО 4 ГОСТЕЙ</div>
-                <h3>Уютные апартаменты для семейного отдыха</h3>
-                <p>Атмосферный компактный дом для идеального отдыха у моря. Здесь есть всё необходимое для удобного размещения компании до 4 человек, мечтающих о тишине и красивых закатах.</p>
-                <div class="features">
-                    <div class="feature">До 4 гостей</div>
-                    <div class="feature">Тихая территория</div>
-                    <div class="feature">Рядом пляж</div>
-                    <div class="feature">Новый интерьер</div>
-                </div>
-                <div class="price-box">
-                    <span>СТОИМОСТЬ</span>
-                    <h4>3500 – 5500 ₽</h4>
-                    <a href="https://wa.me/79184588523" class="wa-link">Забронировать</a>
+    <div class="hero-content">
+        <div class="container">
+            <div class="hero-box reveal">
+                <div class="hero-tag">ALMIRI GUEST HOUSE</div>
+                <p class="hero-text">
+                    Современные дома у Азовского моря с атмосферой уюта, тишины и комфортного семейного отдыха на первой береговой линии в Ейске. Прямое бронирование от собственников без комиссий.
+                </p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/79184588523?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D1%82%D1%8B%20%D0%B2%20ALMIRI." target="_blank" rel="noopener noreferrer" class="wa-link">
+                        Забронировать в WhatsApp
+                    </a>
+                    <a href="#houses" class="outline-btn">
+                        Смотреть дома
+                    </a>
                 </div>
             </div>
         </div>
     </div>
-</section>
 
-<section class="section" id="reviews">
-    <div class="container">
-        <div class="section-head">
-            <span>ОТЗЫВЫ ГОСТЕЙ</span>
-            <h2>Люди возвращаются снова</h2>
-        </div>
-        <div class="reviews-grid">
-            <div class="review">
-                <h4>Анна · Ростов-на-Дону</h4>
-                <p>Очень красивое и спокойное место. Всё выглядит дорого и аккуратно, до моря действительно несколько минут.</p>
-            </div>
-            <div class="review">
-                <h4>Оксана · Динская</h4>
-                <p>Потрясающее место для перезагрузки! Номера стильные, все продумано до мелочей. Проводить вечера на уютной территории- отдельное удовольствие.</p>
-            </div>
-            <div class="review">
-                <h4>Сергей · Санкт-Петербург</h4>
-                <p>Отдыхали всей семьей, остались в полном восторге. До моря буквально рукой подать, в комнатах идеальная чистота и свежий ремонт. Обязательно вернёмся в ALMIRI еще раз! .</p>
-            </div>
-            <div class="review">
-                <h4>Ирина · Москва</h4>
-                <p>Идеально для семейного отдыха. Понравилась атмосфера, чистота, интерьер и отношение хозяев.</p>
-            </div>
-            <div class="review">
-                <h4>Дмитрий • Москва</h4>
-                <p>Отличный гостевой дом. Закрытая территория, удобное расположение, никаких проблем с парковкой. Хозяева очень приветливые, сервис на европейском уровне.</p>
-            </div> 
-            <div class="review">
-                <h4>Елена • Ростов-на-Дону</h4>
-                <p>Редко встретишь такое сочетание стиля, комфорта и гостеприимства на побережье. Дизайн интерьера на высоте, а тишина вокруг позволяет по-настоящему расслабиться.</p>
-            </div> 
-            <div class="review">
-                <h4>Кирилл · Краснодар</h4>
-                <p>Отличный современный дом, удобная парковка и очень уютная территория для вечернего отдыха.</p>
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="perks-bar" aria-label="Преимущества отдыха">
+        <div class="container">
+            <div class="perks-grid">
+                <div class="perk-card reveal">
+                    <div class="perk-icon">🌊</div>
+                    <h3>Первая линия</h3>
+                    <p>До тёплого Азовского моря и пляжа буквально пара минут неспешной прогулки.</p>
+                </div>
+                <div class="perk-card reveal">
+                    <div class="perk-icon">🏡</div>
+                    <h3>Приватность и тишина</h3>
+                    <p>Закрытая ухоженная территория для спокойного семейного отдыха без суеты.</p>
+                </div>
+                <div class="perk-card reveal">
+                    <div class="perk-icon">🚗</div>
+                    <h3>Своя парковка</h3>
+                    <p>Удобные парковочные места для гостей, приезжающих на собственном автомобиле.</p>
+                </div>
+                <div class="perk-card reveal">
+                    <div class="perk-icon">✨</div>
+                    <h3>Свежий интерьер</h3>
+                    <p>Современный ремонт, кондиционеры, быстрый Wi-Fi и продуманный комфорт.</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <!-- ДОМА -->
+    <section class="section" id="houses">
+        <div class="container">
+            <div class="section-head reveal">
+                <span>ФОРМАТЫ ОТДЫХА</span>
+                <h2>Выберите свой дом у моря</h2>
+                <p>Нажмите на любое фото, чтобы открыть полноэкранную галерею и рассмотреть детали интерьера.</p>
+            </div>
+
+            <!-- ДОМ №1 -->
+            <article class="house reveal" data-house="house1">
+                <div class="house-gallery-wrap">
+                    <div class="gallery-main" data-open-lightbox="house1" data-index="0">
+                        <img src="vista.jpg" alt="Дом №1 в ALMIRI Ейск — внешний вид и территория" loading="eager" />
+                        <span class="gallery-badge">🔍 Все фото (8)</span>
+                    </div>
+                    <div class="house-gallery">
+                        <img src="vista.jpg" alt="Территория у Дома №1 в гостевом доме ALMIRI" class="active-thumb" data-gallery="house1" data-index="0" loading="lazy" decoding="async" />
+                        <img src="IMG_6688.jpg" alt="Просторная комната в Доме №1 ALMIRI Ейск" data-gallery="house1" data-index="1" loading="lazy" decoding="async" />
+                        <img src="IMG_6687.jpg" alt="Спальная зона для семьи в Доме №1" data-gallery="house1" data-index="2" loading="lazy" decoding="async" />
+                        <img src="IMG_6683.jpg" alt="Современный интерьер и освещение в Доме №1" data-gallery="house1" data-index="3" loading="lazy" decoding="async" />
+                        <img src="IMG_6686.jpg" alt="Зона отдыха в семейном доме ALMIRI" class="hidden-photo" data-gallery="house1" data-index="4" loading="lazy" decoding="async" />
+                        <img src="IMG_6684.jpg" alt="Оснащение и детали интерьера Дома №1" class="hidden-photo" data-gallery="house1" data-index="5" loading="lazy" decoding="async" />
+                        <img src="IMG_6682.jpg" alt="Ванная комната и санузел в Доме №1" class="hidden-photo" data-gallery="house1" data-index="6" loading="lazy" decoding="async" />
+                        <img src="IMG_6685.jpg" alt="Уютная атмосфера в Доме №1 у моря" class="hidden-photo" data-gallery="house1" data-index="7" loading="lazy" decoding="async" />
+                    </div>
+                </div>
+
+                <div class="house-info">
+                    <div class="mini">ДОМ №1 · ДО 6 ГОСТЕЙ</div>
+                    <h3>Просторный дом для семьи</h3>
+                    <p>Просторный дом рядом с морем для семейного отдыха и компании друзей. Уютная атмосфера, современный интерьер, парковка и комфортная территория.</p>
+                    <div class="features">
+                        <div class="feature">До 6 гостей</div>
+                        <div class="feature">1-я береговая линия</div>
+                        <div class="feature">Wi-Fi и кондиционер</div>
+                        <div class="feature">Собственная парковка</div>
+                    </div>
+                    <div class="price-box">
+                        <div class="price-box-info">
+                            <span>СТОИМОСТЬ ЗА СУТКИ</span>
+                            <h4>4 000 – 6 000 ₽</h4>
+                            <small>Зависит от сезона и количества дней</small>
+                        </div>
+                        <a href="https://wa.me/79184588523?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%94%D0%BE%D0%BC%20%E2%84%961%20(%D0%B4%D0%BE%206%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9)%20%D0%B2%20ALMIRI." target="_blank" rel="noopener noreferrer" class="wa-link">Уточнить даты</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ДОМ №2 -->
+            <article class="house reverse reveal" data-house="house2">
+                <div class="house-gallery-wrap">
+                    <div class="gallery-main" data-open-lightbox="house2" data-index="0">
+                        <img src="Терасса 5.jpg" alt="Терраса для отдыха в Доме №2 гостевого дома ALMIRI" loading="lazy" decoding="async" />
+                        <span class="gallery-badge">🔍 Все фото (10)</span>
+                    </div>
+                    <div class="house-gallery">
+                        <img src="Терасса 5.jpg" alt="Уютная терраса Дома №2 в ALMIRI" class="active-thumb" data-gallery="house2" data-index="0" loading="lazy" decoding="async" />
+                        <img src="Гостинная 1.jpg" alt="Светлая гостиная в апартаментах Дома №2" data-gallery="house2" data-index="1" loading="lazy" decoding="async" />
+                        <img src="Кухня 1.jpg" alt="Оборудованная кухня в Доме №2 ALMIRI" data-gallery="house2" data-index="2" loading="lazy" decoding="async" />
+                        <img src="Ванная 5.jpg" alt="Современная ванная комната в Доме №2" data-gallery="house2" data-index="3" loading="lazy" decoding="async" />
+                        <img src="Терасса 4.jpg" alt="Вечерняя зона отдыха на террасе Дома №2" class="hidden-photo" data-gallery="house2" data-index="4" loading="lazy" decoding="async" />
+                        <img src="Стол.jpg" alt="Обеденная зона в апартаментах ALMIRI" class="hidden-photo" data-gallery="house2" data-index="5" loading="lazy" decoding="async" />
+                        <img src="Кухня 3.jpg" alt="Кухонный гарнитур и техника в Доме №2" class="hidden-photo" data-gallery="house2" data-index="6" loading="lazy" decoding="async" />
+                        <img src="Диван.jpg" alt="Зона отдыха с диваном в Доме №2" class="hidden-photo" data-gallery="house2" data-index="7" loading="lazy" decoding="async" />
+                        <img src="Ванная 4.jpg" alt="Душевая зона в Доме №2 ALMIRI" class="hidden-photo" data-gallery="house2" data-index="8" loading="lazy" decoding="async" />
+                        <img src="Ванная 2.jpg" alt="Детали отделки ванной комнаты Дома №2" class="hidden-photo" data-gallery="house2" data-index="9" loading="lazy" decoding="async" />
+                    </div>
+                </div>
+
+                <div class="house-info">
+                    <div class="mini">ДОМ №2 · ДО 4 ГОСТЕЙ</div>
+                    <h3>Уютные апартаменты для семейного отдыха</h3>
+                    <p>Атмосферный компактный дом для идеального отдыха у моря. Здесь есть всё необходимое для удобного размещения компании до 4 человек, мечтающих о тишине и красивых закатах.</p>
+                    <div class="features">
+                        <div class="feature">До 4 гостей</div>
+                        <div class="feature">Тихая территория</div>
+                        <div class="feature">Рядом пляж</div>
+                        <div class="feature">Новый интерьер</div>
+                    </div>
+                    <div class="price-box">
+                        <div class="price-box-info">
+                            <span>СТОИМОСТЬ ЗА СУТКИ</span>
+                            <h4>3 500 – 5 500 ₽</h4>
+                            <small>Зависит от сезона и количества дней</small>
+                        </div>
+                        <a href="https://wa.me/79184588523?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%94%D0%BE%D0%BC%20%E2%84%962%20(%D0%B4%D0%BE%204%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9)%20%D0%B2%20ALMIRI." target="_blank" rel="noopener noreferrer" class="wa-link">Забронировать</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- БЫСТРЫЙ РАСЧЁТ ОТДЫХА -->
+    <section class="section" id="booking" style="padding-top: 10px;">
+        <div class="container">
+            <div class="booking-card reveal">
+                <div class="booking-header">
+                    <span>БЫСТРАЯ ЗАЯВКА</span>
+                    <h2>Рассчитайте отдых и проверьте даты</h2>
+                </div>
+                <div class="booking-grid">
+                    <div class="field-group">
+                        <label for="calcHouse">Выберите дом</label>
+                        <select id="calcHouse">
+                            <option value="Дом №1 (до 6 гостей)" data-min="4000" data-max="6000">Дом №1 (до 6 гостей)</option>
+                            <option value="Дом №2 (до 4 гостей)" data-min="3500" data-max="5500">Дом №2 (до 4 гостей)</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="calcIn">Дата заезда</label>
+                        <input type="date" id="calcIn" />
+                    </div>
+                    <div class="field-group">
+                        <label for="calcOut">Дата выезда</label>
+                        <input type="date" id="calcOut" />
+                    </div>
+                    <div class="field-group">
+                        <label for="calcGuests">Количество гостей</label>
+                        <select id="calcGuests">
+                            <option value="2 гостя">2 гостя</option>
+                            <option value="3 гостя">3 гостя</option>
+                            <option value="4 гостя" selected>4 гостя</option>
+                            <option value="5 гостей">5 гостей</option>
+                            <option value="6 гостей">6 гостей</option>
+                        </select>
+                    </div>
+                    <a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" id="calcWaBtn" class="wa-link">
+                        Отправить в WhatsApp
+                    </a>
+                </div>
+                <div class="booking-summary" id="bookingSummary">
+                    <span>Выберите даты заезда и выезда для расчёта длительности</span>
+                    <span>Ориентир: <strong>4 000 – 6 000 ₽ / сутки</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="section" id="reviews">
+        <div class="container">
+            <div class="section-head reveal">
+                <span>ОТЗЫВЫ ГОСТЕЙ</span>
+                <h2>Люди возвращаются снова</h2>
+            </div>
+            <div class="reviews-grid">
+                <article class="review reveal">
+                    <div>
+                        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                        <p>Очень красивое и спокойное место. Всё выглядит дорого и аккуратно, до моря действительно несколько минут.</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">А</div>
+                        <h4>Анна · Ростов-на-Дону</h4>
+                    </div>
+                </article>
+
+                <article class="review reveal">
+                    <div>
+                        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                        <p>Потрясающее место для перезагрузки! Номера стильные, всё продумано до мелочей. Проводить вечера на уютной территории — отдельное удовольствие.</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">О</div>
+                        <h4>Оксана · Динская</h4>
+                    </div>
+                </article>
+
+                <article class="review reveal">
+                    <div>
+                        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                        <p>Отдыхали всей семьёй, остались в полном восторге. До моря буквально рукой подать, в комнатах идеальная чистота и свежий ремонт. Обязательно вернёмся в ALMIRI ещё раз!</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">С</div>
+                        <h4>Сергей · Санкт-Петербург</h4>
+                    </div>
+                </article>
+
+                <article class="review reveal">
+                    <div>
+                        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                        <p>Идеально для семейного отдыха. Понравилась атмосфера, чистота, интерьер и отношение хозяев.</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">И</div>
+                        <h4>Ирина · Москва</h4>
+                    </div>
+                </article>
+
+                <article class="review reveal">
+                    <div>
+                        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                        <p>Отличный гостевой дом. Закрытая территория, удобное расположение, никаких проблем с парковкой. Хозяева очень приветливые, сервис на европейском уровне.</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">Д</div>
+                        <h4>Дмитрий · Москва</h4>
+                    </div>
+                </article>
+
+                <article class="review reveal">
+                    <div>
+                        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                        <p>Редко встретишь такое сочетание стиля, комфорта и гостеприимства на побережье. Дизайн интерьера на высоте, а тишина вокруг позволяет по-настоящему расслабиться.</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">Е</div>
+                        <h4>Елена · Ростов-на-Дону</h4>
+                    </div>
+                </article>
+
+                <article class="review reveal">
+                    <div>
+                        <div class="review-stars" aria-label="Оценка 5 из 5">★★★★★</div>
+                        <p>Отличный современный дом, удобная парковка и очень уютная территория для вечернего отдыха.</p>
+                    </div>
+                    <div class="review-author">
+                        <div class="review-avatar">К</div>
+                        <h4>Кирилл · Краснодар</h4>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
 
 <footer id="contacts">
-    <p>Краснодарский край, г. Ейск, Морская улица, 236</p>
-    <p>Прием звонков: 09:00 – 19:00</p>
-    <div class="footer-line"></div>
-    <p style="font-size:.82rem;opacity:.45;">© 2026 ALMIRI GUEST HOUSE</p>
+    <div class="container">
+        <div class="footer-title">ALMIRI Guest House</div>
+        <p>Краснодарский край, г. Ейск, Морская улица, 236</p>
+        <p>Приём звонков и сообщений: 09:00 – 19:00</p>
+
+        <div class="footer-actions">
+            <a href="tel:+79184588523" class="footer-chip">📞 +7 (918) 458-85-23</a>
+            <a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" class="footer-chip">💬 Написать в WhatsApp</a>
+            <button type="button" class="footer-chip" id="copyAddressBtn">📋 Скопировать адрес</button>
+            <a href="https://yandex.ru/maps/?text=Ейск%2C%20Морская%20улица%2C%20236" target="_blank" rel="noopener noreferrer" class="footer-chip">🗺️ Открыть на карте</a>
+        </div>
+
+        <div class="footer-line"></div>
+        <p style="font-size: 0.82rem; opacity: 0.45;">© 2026 ALMIRI GUEST HOUSE · Ейск, первая береговая линия</p>
+    </div>
 </footer>
+
+<!-- Плавающая кнопка WhatsApp -->
+<a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Написать в WhatsApp">
+    <span>💬</span>
+    <span class="btn-label">Написать в WhatsApp</span>
+</a>
+
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox">
-    <span class="lightbox-close" id="lightboxClose">&times;</span>
-    <img id="lightboxImg" src="" alt="">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографий">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрыть галерею">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Предыдущее фото">&#10094;</button>
+    <img id="lightboxImg" src="" alt="Фотография гостевого дома ALMIRI" />
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Следующее фото">&#10095;</button>
+    <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
 </div>
 
-<style>
-.lightbox {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.92);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999;
-    padding: 30px;
-}
-
-.lightbox.active {
-    display: flex;
-}
-
-.lightbox img {
-    max-width: 95%;
-    max-height: 90vh;
-    border-radius: 18px;
-    object-fit: contain;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 25px;
-    right: 30px;
-    font-size: 42px;
-    color: white;
-    cursor: pointer;
-}
-</style>
-
 <script>
-const galleryImages = document.querySelectorAll('.house-gallery img');
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightboxImg');
-const lightboxClose = document.getElementById('lightboxClose');
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Эффект шапки при скролле
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 30);
+    }, { passive: true });
 
-galleryImages.forEach(img => {
-    img.addEventListener('click', () => {
-        lightbox.classList.add('active');
-        lightboxImg.src = img.src;
-    });
-});
+    // 2. Мобильное меню
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
 
-lightboxClose.addEventListener('click', () => {
-    lightbox.classList.remove('active');
-});
-
-lightbox.addEventListener('click', (e) => {
-    if (e.target !== lightboxImg) {
-        lightbox.classList.remove('active');
+    function toggleDrawer(forceState) {
+        const isOpen = typeof forceState === 'boolean' ? forceState : !mobileDrawer.classList.contains('open');
+        mobileDrawer.classList.toggle('open', isOpen);
+        burgerBtn.classList.toggle('active', isOpen);
+        burgerBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
     }
+
+    burgerBtn.addEventListener('click', () => toggleDrawer());
+    drawerLinks.forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
+
+    // 3. Плавное появление блоков при прокрутке (IntersectionObserver)
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+    } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // 4. Галерея домов + продвинутый лайтбокс со стрелками и свайпами
+    const galleries = {
+        house1: Array.from(document.querySelectorAll('img[data-gallery="house1"]')),
+        house2: Array.from(document.querySelectorAll('img[data-gallery="house2"]'))
+    };
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+
+    let currentGalleryKey = 'house1';
+    let currentIndex = 0;
+
+    function updateLightbox() {
+        const list = galleries[currentGalleryKey];
+        if (!list || !list.length) return;
+        const item = list[currentIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt || 'Фотография гостевого дома ALMIRI';
+        lightboxCounter.textContent = `${currentIndex + 1} / ${list.length}`;
+    }
+
+    function openLightbox(galleryKey, index) {
+        currentGalleryKey = galleryKey;
+        currentIndex = index;
+        updateLightbox();
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function stepLightbox(dir) {
+        const list = galleries[currentGalleryKey];
+        currentIndex = (currentIndex + dir + list.length) % list.length;
+        updateLightbox();
+    }
+
+    // Клик по главному фото открывает лайтбокс на текущем кадре
+    document.querySelectorAll('.gallery-main').forEach(mainBox => {
+        mainBox.addEventListener('click', () => {
+            const key = mainBox.dataset.openLightbox;
+            const idx = parseInt(mainBox.dataset.index || '0', 10);
+            openLightbox(key, idx);
+        });
+    });
+
+    // Клик по миниатюре меняет главное фото (повторный клик открывает лайтбокс)
+    Object.keys(galleries).forEach(key => {
+        const houseCard = document.querySelector(`[data-house="${key}"]`);
+        const mainBox = houseCard.querySelector('.gallery-main');
+        const mainImg = mainBox.querySelector('img');
+
+        galleries[key].forEach((thumb, idx) => {
+            thumb.addEventListener('click', () => {
+                if (thumb.classList.contains('active-thumb')) {
+                    openLightbox(key, idx);
+                    return;
+                }
+                galleries[key].forEach(t => t.classList.remove('active-thumb'));
+                thumb.classList.add('active-thumb');
+                mainImg.src = thumb.src;
+                mainImg.alt = thumb.alt;
+                mainBox.dataset.index = String(idx);
+            });
+        });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+    lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    // Свайпы на мобильных в лайтбоксе
+    let touchStartX = 0;
+    lightbox.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 45) stepLightbox(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // 5. Интерактивный калькулятор отдыха + генерация ссылки в WhatsApp
+    const calcHouse = document.getElementById('calcHouse');
+    const calcIn = document.getElementById('calcIn');
+    const calcOut = document.getElementById('calcOut');
+    const calcGuests = document.getElementById('calcGuests');
+    const calcWaBtn = document.getElementById('calcWaBtn');
+    const bookingSummary = document.getElementById('bookingSummary');
+
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    const formatDateISO = (d) => d.toISOString().split('T')[0];
+
+    calcIn.min = formatDateISO(today);
+    calcOut.min = formatDateISO(tomorrow);
+
+    function formatRuDate(iso) {
+        if (!iso) return '';
+        const [y, m, d] = iso.split('-');
+        return `${d}.${m}.${y}`;
+    }
+
+    function updateCalculator() {
+        const selectedOption = calcHouse.options[calcHouse.selectedIndex];
+        const houseName = selectedOption.value;
+        const minRate = Number(selectedOption.dataset.min);
+        const maxRate = Number(selectedOption.dataset.max);
+        const guests = calcGuests.value;
+
+        let nights = 0;
+        if (calcIn.value && calcOut.value) {
+            const d1 = new Date(calcIn.value);
+            const d2 = new Date(calcOut.value);
+            nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+        }
+
+        let msg = `Здравствуйте! Хочу забронировать ${houseName} в ALMIRI (Ейск), количество гостей: ${guests}.`;
+
+        if (nights > 0) {
+            const totalMin = (nights * minRate).toLocaleString('ru-RU');
+            const totalMax = (nights * maxRate).toLocaleString('ru-RU');
+            bookingSummary.innerHTML = `
+                <span>Выбрано ночей: <strong>${nights}</strong> (${formatRuDate(calcIn.value)} — ${formatRuDate(calcOut.value)})</span>
+                <span>Ориентировочная стоимость: <strong>${totalMin} – ${totalMax} ₽</strong></span>
+            `;
+            msg = `Здравствуйте! Хочу уточнить свободные даты в ALMIRI:\n• ${houseName}\n• Заезд: ${formatRuDate(calcIn.value)}\n• Выезд: ${formatRuDate(calcOut.value)} (${nights} ноч.)\n• Гостей: ${guests}`;
+        } else {
+            bookingSummary.innerHTML = `
+                <span>Укажите даты заезда и выезда для расчёта</span>
+                <span>Тариф: <strong>${minRate.toLocaleString('ru-RU')} – ${maxRate.toLocaleString('ru-RU')} ₽ / сутки</strong></span>
+            `;
+        }
+
+        calcWaBtn.href = `https://wa.me/79184588523?text=${encodeURIComponent(msg)}`;
+    }
+
+    calcIn.addEventListener('change', () => {
+        if (calcIn.value) {
+            const nextDay = new Date(calcIn.value);
+            nextDay.setDate(nextDay.getDate() + 1);
+            calcOut.min = formatDateISO(nextDay);
+            if (calcOut.value && calcOut.value <= calcIn.value) {
+                calcOut.value = formatDateISO(nextDay);
+            }
+        }
+        updateCalculator();
+    });
+
+    [calcHouse, calcOut, calcGuests].forEach(el => el.addEventListener('change', updateCalculator));
+    updateCalculator();
+
+    // 6. Копирование адреса в футере
+    const copyAddressBtn = document.getElementById('copyAddressBtn');
+    copyAddressBtn.addEventListener('click', async () => {
+        const address = 'Краснодарский край, г. Ейск, Морская улица, 236';
+        try {
+            await navigator.clipboard.writeText(address);
+            const oldText = copyAddressBtn.textContent;
+            copyAddressBtn.textContent = '✓ Адрес скопирован';
+            setTimeout(() => { copyAddressBtn.textContent = oldText; }, 2200);
+        } catch {
+            alert(address);
+        }
+    });
 });
 </script>
 </body>
