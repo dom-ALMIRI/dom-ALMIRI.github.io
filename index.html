@@ -12,15 +12,15 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="ALMIRI Guest House" />
     <meta name="theme-color" content="#08171a" />
-    <link rel="canonical" href="https://almiri-eysk.ru/" />
+    <link rel="canonical" href="https://dom-almiri.github.io/" />
 
-    <!-- SEO: Гео-привязка для локального поиска -->
+    <!-- SEO: Гео-привязка -->
     <meta name="geo.region" content="RU-KDA" />
     <meta name="geo.placename" content="Ейск, Краснодарский край" />
     <meta name="geo.position" content="46.7165;38.2618" />
     <meta name="ICBM" content="46.7165, 38.2618" />
 
-    <!-- Open Graph (для соцсетей и мессенджеров) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:site_name" content="ALMIRI Guest House" />
@@ -37,9 +37,9 @@
     <link rel="icon" href="favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- SEO: Микроразметка Schema.org (Гостевой дом + Отзывы) -->
+    <!-- SEO: Schema.org -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -82,17 +82,19 @@
             --dark-soft: #102429;
             --gold: #b99658;
             --gold-soft: #d7b97d;
+            --gold-glow: rgba(215, 185, 125, 0.28);
             --bg: #f7f4ef;
             --card: #ffffff;
             --text: #17242a;
             --soft: #5b6d76;
             --green: #0d7c69;
+            --green-bright: #12a888;
             --green-dark: #075d5f;
             --shadow: 0 18px 45px rgba(8, 23, 26, 0.08);
-            --shadow-hover: 0 24px 55px rgba(8, 23, 26, 0.14);
+            --shadow-hover: 0 26px 60px rgba(8, 23, 26, 0.15);
             --radius-lg: 28px;
             --radius-md: 16px;
-            --transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            --transition: 0.38s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         * {
@@ -103,7 +105,7 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 96px;
+            scroll-padding-top: 90px;
         }
 
         body {
@@ -111,7 +113,7 @@
             color: var(--text);
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             overflow-x: hidden;
-            line-height: 1.5;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
         }
 
@@ -138,17 +140,17 @@
             margin: 0 auto;
         }
 
-        /* Анимация появления элементов при скролле */
+        /* Каскадное появление при прокрутке */
         .reveal {
             opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(32px) scale(0.985);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .reveal.is-visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
         /* HEADER */
@@ -158,56 +160,50 @@
             left: 0;
             width: 100%;
             z-index: 1000;
-            background: rgba(5, 18, 22, 0.82);
+            background: rgba(5, 18, 22, 0.78);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            transition: background 0.3s ease, box-shadow 0.3s ease;
+            transition: background 0.35s ease, box-shadow 0.35s ease;
         }
 
         header.scrolled {
-            background: rgba(5, 18, 22, 0.96);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+            background: rgba(5, 18, 22, 0.95);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
         }
 
         .header-inner {
-            height: 88px;
+            height: 86px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            transition: height 0.3s ease;
+            transition: height 0.35s ease;
         }
 
         header.scrolled .header-inner {
-            height: 74px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+            height: 72px;
         }
 
         .logo img {
             width: 104px;
             border-radius: 8px;
-            transition: transform 0.3s ease;
+            transition: transform 0.35s ease;
         }
 
         .logo:hover img {
-            transform: scale(1.03);
+            transform: scale(1.04);
         }
 
         nav.desktop-nav {
             display: flex;
             align-items: center;
-            gap: 36px;
+            gap: 34px;
         }
 
         nav.desktop-nav a {
             color: rgba(255, 255, 255, 0.9);
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             font-weight: 500;
             position: relative;
             padding: 6px 0;
@@ -246,12 +242,12 @@
             gap: 8px;
             background: linear-gradient(135deg, #0b7779, #075d5f);
             color: white;
-            padding: 12px 22px;
+            padding: 11px 22px;
             border-radius: 60px;
             font-weight: 700;
             font-size: 0.92rem;
             transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             box-shadow: 0 6px 18px rgba(7, 93, 95, 0.35);
         }
 
@@ -282,17 +278,9 @@
             transition: 0.3s ease;
         }
 
-        .burger-btn.active span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
-
-        .burger-btn.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .burger-btn.active span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
+        .burger-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .burger-btn.active span:nth-child(2) { opacity: 0; }
+        .burger-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
         /* Мобильное меню */
         .mobile-drawer {
@@ -305,7 +293,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 26px;
+            gap: 24px;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.35s ease;
@@ -330,54 +318,66 @@
 
         /* HERO SECTION */
         .hero {
-            margin-top: 88px;
+            margin-top: 86px;
             position: relative;
-            min-height: 76vh;
+            min-height: 78vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 80px 20px 150px;
+            padding: 80px 20px 160px;
             color: white;
             overflow: hidden;
         }
 
         .hero-bg {
             position: absolute;
-            inset: 0;
+            inset: -5%;
             background:
-                linear-gradient(to bottom, rgba(5, 18, 22, 0.52) 0%, rgba(5, 18, 22, 0.28) 58%, var(--bg) 98%),
+                linear-gradient(to bottom, rgba(5, 18, 22, 0.54) 0%, rgba(5, 18, 22, 0.24) 55%, var(--bg) 97%),
                 url('hero-image.jpg') center center / cover no-repeat;
-            transform: scale(1.04);
-            animation: heroZoom 18s ease-in-out infinite alternate;
+            will-change: transform;
+            animation: heroBreathe 20s ease-in-out infinite alternate;
             z-index: 0;
         }
 
-        @keyframes heroZoom {
-            0% { transform: scale(1.02); }
-            100% { transform: scale(1.09); }
+        @keyframes heroBreathe {
+            0% { transform: scale(1.01) translateY(0px); }
+            100% { transform: scale(1.07) translateY(-10px); }
+        }
+
+        /* Живой световой блик над морем */
+        .hero-shimmer {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, rgba(215, 185, 125, 0.16), transparent 60%);
+            pointer-events: none;
+            z-index: 1;
+            animation: shimmerPulse 7s ease-in-out infinite alternate;
+        }
+
+        @keyframes shimmerPulse {
+            0% { opacity: 0.45; transform: scale(0.95); }
+            100% { opacity: 0.9; transform: scale(1.08); }
         }
 
         .hero-inner {
             position: relative;
             z-index: 2;
-            max-width: 1050px;
-            animation: heroFadeIn 1s ease-out forwards;
-        }
-
-        @keyframes heroFadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+            max-width: 1060px;
         }
 
         .hero-banner-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(38px, 6.2vw, 84px);
+            font-size: clamp(40px, 6.4vw, 88px);
             font-weight: 600;
-            line-height: 1.06;
-            margin-bottom: 22px;
-            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+            line-height: 1.04;
+            margin-bottom: 24px;
+            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            transform: translateY(24px);
+            animation: titleEnter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
         }
 
         .hero-banner-title em {
@@ -389,19 +389,42 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background: rgba(8, 23, 26, 0.52);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(215, 185, 125, 0.35);
-            padding: 10px 22px;
+            background: rgba(8, 23, 26, 0.56);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(215, 185, 125, 0.4);
+            padding: 10px 24px;
             border-radius: 50px;
-            font-size: clamp(12px, 1.4vw, 15px);
+            font-size: clamp(12px, 1.4vw, 14px);
             text-transform: uppercase;
             letter-spacing: 2.5px;
             font-weight: 600;
+            opacity: 0;
+            transform: translateY(18px);
+            animation: titleEnter 1s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
         }
 
-        .hero-geo span {
-            color: var(--gold-soft);
+        @keyframes titleEnter {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-soft);
+            box-shadow: 0 0 0 0 rgba(215, 185, 125, 0.7);
+            animation: pulseRing 2.2s infinite;
+        }
+
+        .pulse-dot.green {
+            background: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        }
+
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(215, 185, 125, 0.7); }
+            70% { box-shadow: 0 0 0 9px rgba(215, 185, 125, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(215, 185, 125, 0); }
         }
 
         /* HERO OVERLAY CARD */
@@ -417,18 +440,19 @@
         .hero-box {
             background: var(--card);
             border-radius: 30px;
-            padding: 48px 40px;
+            padding: 46px 40px;
             text-align: center;
             box-shadow: var(--shadow);
-            border: 1px solid rgba(185, 150, 88, 0.16);
+            border: 1px solid rgba(185, 150, 88, 0.18);
+            position: relative;
         }
 
         .hero-tag {
             color: var(--gold);
             letter-spacing: 4px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 700;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .hero-text {
@@ -440,7 +464,7 @@
         }
 
         .hero-buttons {
-            margin-top: 32px;
+            margin-top: 30px;
             display: flex;
             justify-content: center;
             gap: 16px;
@@ -448,6 +472,8 @@
         }
 
         .wa-link {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -462,9 +488,25 @@
             box-shadow: 0 10px 25px rgba(14, 143, 116, 0.28);
         }
 
+        .wa-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.65s ease;
+        }
+
+        .wa-link:hover::after {
+            left: 140%;
+        }
+
         .wa-link:hover {
             transform: translateY(-3px);
-            box-shadow: 0 14px 32px rgba(14, 143, 116, 0.4);
+            box-shadow: 0 14px 32px rgba(14, 143, 116, 0.42);
             background: linear-gradient(135deg, #10a182, #0c7e79);
         }
 
@@ -472,6 +514,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 8px;
             padding: 16px 32px;
             border-radius: 60px;
             border: 1.5px solid rgba(185, 150, 88, 0.6);
@@ -488,9 +531,18 @@
             transform: translateY(-2px);
         }
 
-        /* ПРЕИМУЩЕСТВА (БЫСТРЫЕ ФАКТЫ) */
+        .hero-status {
+            margin-top: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.83rem;
+            color: var(--soft);
+        }
+
+        /* ПРЕИМУЩЕСТВА С ЗОЛОТЫМИ SVG-ИКОНКАМИ */
         .perks-bar {
-            padding: 55px 0 15px;
+            padding: 58px 0 15px;
         }
 
         .perks-grid {
@@ -502,46 +554,82 @@
         .perk-card {
             background: var(--card);
             border-radius: 22px;
-            padding: 24px 22px;
+            padding: 26px 24px;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
-            border: 1px solid rgba(185, 150, 88, 0.14);
+            border: 1px solid rgba(185, 150, 88, 0.16);
             transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .perk-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.45s ease;
         }
 
         .perk-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
             box-shadow: var(--shadow);
         }
 
+        .perk-card:hover::before {
+            transform: scaleX(1);
+        }
+
         .perk-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: #edf6f4;
-            color: var(--green);
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #fbf5ea, #f3e8d2);
+            border: 1px solid rgba(185, 150, 88, 0.35);
+            color: var(--gold);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
+            transition: var(--transition);
+        }
+
+        .perk-card:hover .perk-icon {
+            background: linear-gradient(135deg, #082126, #0d3940);
+            color: var(--gold-soft);
+            transform: rotate(-4deg) scale(1.06);
+        }
+
+        .perk-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .perk-card h3 {
-            font-size: 1.02rem;
+            font-size: 1.04rem;
             font-weight: 700;
             color: var(--dark-soft);
             margin-bottom: 6px;
         }
 
         .perk-card p {
-            font-size: 0.88rem;
+            font-size: 0.89rem;
             color: var(--soft);
-            line-height: 1.55;
+            line-height: 1.6;
         }
 
         /* SECTIONS */
         .section {
-            padding: 72px 0;
+            padding: 74px 0;
         }
 
         .section-head {
@@ -568,7 +656,7 @@
         }
 
         .section-head p {
-            max-width: 620px;
+            max-width: 640px;
             margin: 14px auto 0;
             color: var(--soft);
             font-size: 0.98rem;
@@ -577,7 +665,7 @@
         /* HOUSES СЕТКА */
         .house {
             display: grid;
-            grid-template-columns: 1.12fr 1fr;
+            grid-template-columns: 1.14fr 1fr;
             gap: 40px;
             align-items: center;
             background: white;
@@ -585,8 +673,8 @@
             padding: 32px;
             box-shadow: var(--shadow);
             margin-bottom: 48px;
-            border: 1px solid rgba(0, 0, 0, 0.03);
-            transition: box-shadow 0.4s ease;
+            border: 1px solid rgba(185, 150, 88, 0.12);
+            transition: transform 0.45s ease, box-shadow 0.45s ease;
         }
 
         .house:hover {
@@ -594,18 +682,12 @@
         }
 
         .house.reverse {
-            grid-template-columns: 1fr 1.12fr;
+            grid-template-columns: 1fr 1.14fr;
         }
 
-        .house.reverse .house-gallery-wrap {
-            order: 2;
-        }
+        .house.reverse .house-gallery-wrap { order: 2; }
+        .house.reverse .house-info { order: 1; }
 
-        .house.reverse .house-info {
-            order: 1;
-        }
-
-        /* Умная галерея с главным фото + миниатюры */
         .house-gallery-wrap {
             display: flex;
             flex-direction: column;
@@ -618,14 +700,18 @@
             overflow: hidden;
             aspect-ratio: 16 / 10;
             background: #e9ecef;
-            cursor: pointer;
+            cursor: zoom-in;
         }
 
         .gallery-main img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        .gallery-main.switching img {
+            opacity: 0.45;
         }
 
         .gallery-main:hover img {
@@ -636,17 +722,23 @@
             position: absolute;
             bottom: 14px;
             right: 14px;
-            background: rgba(8, 23, 26, 0.78);
+            background: rgba(8, 23, 26, 0.8);
             backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             color: #fff;
-            padding: 8px 14px;
+            padding: 8px 15px;
             border-radius: 40px;
             font-size: 0.8rem;
             font-weight: 600;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-main:hover .gallery-badge {
+            transform: scale(1.04);
         }
 
         .house-gallery {
@@ -664,10 +756,12 @@
             cursor: pointer;
             transition: var(--transition);
             border: 2px solid transparent;
+            opacity: 0.82;
         }
 
         .house-gallery img:hover,
         .house-gallery img.active-thumb {
+            opacity: 1;
             transform: translateY(-2px);
             border-color: var(--gold);
             box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
@@ -681,7 +775,7 @@
             display: inline-block;
             background: #fbf5ea;
             color: var(--gold);
-            border: 1px solid rgba(185, 150, 88, 0.3);
+            border: 1px solid rgba(185, 150, 88, 0.32);
             padding: 6px 14px;
             border-radius: 30px;
             letter-spacing: 1.8px;
@@ -709,7 +803,7 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
-            margin-bottom: 26px;
+            margin-bottom: 24px;
         }
 
         .feature {
@@ -722,6 +816,12 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .feature:hover {
+            transform: translateX(3px);
+            background: #e2f1ee;
         }
 
         .feature::before {
@@ -738,7 +838,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 18px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
@@ -764,12 +864,135 @@
             margin-top: 4px;
         }
 
+        .price-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .calc-trigger-btn {
+            padding: 13px 18px;
+            border-radius: 60px;
+            border: 1px solid rgba(215, 185, 125, 0.45);
+            color: var(--gold-soft);
+            font-size: 0.86rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .calc-trigger-btn:hover {
+            background: rgba(215, 185, 125, 0.14);
+            color: #fff;
+        }
+
         .price-box .wa-link {
-            padding: 14px 26px;
+            padding: 14px 24px;
             white-space: nowrap;
         }
 
-        /* ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР БРОНИРОВАНИЯ */
+        /* ИНТЕРАКТИВНЫЕ ВКЛАДКИ АТМОСФЕРЫ ОТДЫХА */
+        .atmosphere-box {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(185, 150, 88, 0.14);
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .tab-btn {
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--soft);
+            background: #f5f2ec;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--dark);
+            background: #ede7dc;
+        }
+
+        .tab-btn.active {
+            background: #082126;
+            color: var(--gold-soft);
+            border-color: rgba(215, 185, 125, 0.4);
+            box-shadow: 0 8px 20px rgba(8, 33, 38, 0.2);
+        }
+
+        .tab-panel {
+            display: none;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: center;
+            animation: fadeSlide 0.45s ease forwards;
+        }
+
+        .tab-panel.active {
+            display: grid;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-panel h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+            color: #10242a;
+            margin-bottom: 12px;
+        }
+
+        .tab-panel p {
+            color: var(--soft);
+            line-height: 1.75;
+            font-size: 0.98rem;
+        }
+
+        .tab-highlights {
+            background: #f8f5ef;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tab-highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #10242a;
+        }
+
+        .tab-highlight-item span {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #e3f3ef;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            flex-shrink: 0;
+        }
+
+        /* КАЛЬКУЛЯТОР БРОНИРОВАНИЯ */
         .booking-card {
             background: linear-gradient(135deg, #081e23 0%, #0e343b 100%);
             border-radius: var(--radius-lg);
@@ -778,18 +1001,11 @@
             box-shadow: var(--shadow-hover);
             position: relative;
             overflow: hidden;
+            transition: box-shadow 0.4s ease;
         }
 
-        .booking-card::before {
-            content: '';
-            position: absolute;
-            top: -80px;
-            right: -80px;
-            width: 260px;
-            height: 260px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(215, 185, 125, 0.18), transparent 70%);
-            pointer-events: none;
+        .booking-card.highlight-pulse {
+            box-shadow: 0 0 0 4px rgba(215, 185, 125, 0.55), var(--shadow-hover);
         }
 
         .booking-header {
@@ -841,7 +1057,7 @@
             font-size: 0.95rem;
             font-family: inherit;
             outline: none;
-            transition: border-color 0.25s;
+            transition: border-color 0.25s, background 0.25s;
         }
 
         .field-group select option {
@@ -852,6 +1068,7 @@
         .field-group select:focus,
         .field-group input:focus {
             border-color: var(--gold-soft);
+            background: rgba(255, 255, 255, 0.13);
         }
 
         .booking-summary {
@@ -864,7 +1081,7 @@
             flex-wrap: wrap;
             gap: 14px;
             font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.85);
+            color: rgba(255, 255, 255, 0.88);
         }
 
         .booking-summary strong {
@@ -884,7 +1101,7 @@
             border-radius: 24px;
             padding: 28px;
             box-shadow: var(--shadow);
-            border: 1px solid rgba(185, 150, 88, 0.12);
+            border: 1px solid rgba(185, 150, 88, 0.14);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -892,7 +1109,7 @@
         }
 
         .review:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
             box-shadow: var(--shadow-hover);
         }
 
@@ -943,18 +1160,18 @@
             background: #081518;
             color: white;
             text-align: center;
-            padding: 60px 20px 36px;
+            padding: 64px 20px 38px;
         }
 
         .footer-title {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
+            font-size: 2.1rem;
             color: var(--gold-soft);
             margin-bottom: 14px;
         }
 
         footer p {
-            opacity: 0.8;
+            opacity: 0.82;
             margin-bottom: 10px;
             font-size: 0.96rem;
         }
@@ -964,23 +1181,27 @@
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin: 22px 0;
+            margin: 24px 0;
         }
 
         .footer-chip {
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(255, 255, 255, 0.14);
             color: #fff;
-            padding: 10px 18px;
+            padding: 11px 18px;
             border-radius: 40px;
-            font-size: 0.86rem;
+            font-size: 0.87rem;
             font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             transition: 0.25s;
         }
 
         .footer-chip:hover {
             background: rgba(215, 185, 125, 0.18);
             border-color: var(--gold-soft);
+            transform: translateY(-2px);
         }
 
         .footer-line {
@@ -990,7 +1211,7 @@
             margin: 24px auto;
         }
 
-        /* ПЛАВАЮЩАЯ КНОПКА СВЯЗИ */
+        /* УМНАЯ ПЛАВАЮЩАЯ КНОПКА СВЯЗИ */
         .floating-wa {
             position: fixed;
             right: 22px;
@@ -1006,7 +1227,16 @@
             display: flex;
             align-items: center;
             gap: 9px;
-            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .floating-wa.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
         }
 
         .floating-wa:hover {
@@ -1067,10 +1297,7 @@
             transition: 0.25s;
         }
 
-        .lightbox-nav:hover {
-            background: rgba(255, 255, 255, 0.25);
-        }
-
+        .lightbox-nav:hover { background: rgba(255, 255, 255, 0.25); }
         .lightbox-prev { left: 22px; }
         .lightbox-next { right: 22px; }
 
@@ -1079,99 +1306,52 @@
             bottom: 22px;
             left: 50%;
             transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.8);
+            color: rgba(255, 255, 255, 0.85);
             font-size: 0.9rem;
-            background: rgba(0, 0, 0, 0.45);
+            background: rgba(0, 0, 0, 0.5);
             padding: 6px 16px;
             border-radius: 30px;
         }
 
         /* АДАПТИВНОСТЬ */
         @media (max-width: 1024px) {
-            nav.desktop-nav {
-                display: none;
-            }
-            .burger-btn {
-                display: flex;
-            }
-            .perks-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            nav.desktop-nav { display: none; }
+            .burger-btn { display: flex; }
+            .perks-grid { grid-template-columns: repeat(2, 1fr); }
             .house, .house.reverse {
                 grid-template-columns: 1fr;
                 gap: 24px;
                 padding: 24px;
             }
-            .house.reverse .house-gallery-wrap {
-                order: -1;
-            }
-            .house.reverse .house-info {
-                order: 1;
-            }
-            .booking-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .booking-grid .wa-link {
-                grid-column: span 2;
-            }
+            .house.reverse .house-gallery-wrap { order: -1; }
+            .house.reverse .house-info { order: 1; }
+            .tab-panel.active { grid-template-columns: 1fr; gap: 20px; }
+            .booking-grid { grid-template-columns: repeat(2, 1fr); }
+            .booking-grid .wa-link { grid-column: span 2; }
         }
 
         @media (max-width: 768px) {
-            .header-inner {
-                height: 74px;
-            }
-            .logo img {
-                width: 88px;
-            }
-            .phone-btn {
-                padding: 9px 14px;
-                font-size: 0.8rem;
-            }
+            .header-inner { height: 74px; }
+            .logo img { width: 88px; }
+            .phone-btn { padding: 9px 14px; font-size: 0.8rem; }
             .hero {
                 margin-top: 74px;
                 min-height: auto;
                 padding: 54px 16px 115px;
             }
-            .hero-content {
-                margin-top: -75px;
-            }
-            .hero-box {
-                padding: 30px 20px;
-                border-radius: 22px;
-            }
-            .hero-buttons {
-                flex-direction: column;
-                gap: 10px;
-            }
-            .wa-link, .outline-btn {
-                width: 100%;
-                padding: 14px 20px;
-            }
-            .perks-grid {
-                grid-template-columns: 1fr;
-            }
-            .features {
-                grid-template-columns: 1fr;
-            }
-            .booking-card {
-                padding: 28px 20px;
-            }
-            .booking-grid {
-                grid-template-columns: 1fr;
-            }
-            .booking-grid .wa-link {
-                grid-column: span 1;
-            }
-            .section {
-                padding: 48px 0;
-            }
-            .floating-wa span.btn-label {
-                display: none;
-            }
-            .floating-wa {
-                padding: 15px;
-                border-radius: 50%;
-            }
+            .hero-content { margin-top: -75px; }
+            .hero-box { padding: 30px 20px; border-radius: 22px; }
+            .hero-buttons { flex-direction: column; gap: 10px; }
+            .wa-link, .outline-btn { width: 100%; padding: 14px 20px; }
+            .perks-grid { grid-template-columns: 1fr; }
+            .features { grid-template-columns: 1fr; }
+            .atmosphere-box { padding: 26px 20px; }
+            .booking-card { padding: 28px 20px; }
+            .booking-grid { grid-template-columns: 1fr; }
+            .booking-grid .wa-link { grid-column: span 1; }
+            .section { padding: 48px 0; }
+            .floating-wa span.btn-label { display: none; }
+            .floating-wa { padding: 15px; border-radius: 50%; }
         }
     </style>
 </head>
@@ -1185,6 +1365,7 @@
 
         <nav class="desktop-nav" aria-label="Основная навигация">
             <a href="#houses">Дома</a>
+            <a href="#atmosphere">Атмосфера</a>
             <a href="#booking">Расчёт отдыха</a>
             <a href="#reviews">Отзывы</a>
             <a href="#contacts">Контакты</a>
@@ -1206,6 +1387,7 @@
 <!-- Мобильное меню -->
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <a href="#houses" class="drawer-link">Дома</a>
+    <a href="#atmosphere" class="drawer-link">Атмосфера</a>
     <a href="#booking" class="drawer-link">Расчёт отдыха</a>
     <a href="#reviews" class="drawer-link">Отзывы</a>
     <a href="#contacts" class="drawer-link">Контакты</a>
@@ -1217,13 +1399,15 @@
 <main>
     <!-- HERO -->
     <section class="hero">
-        <div class="hero-bg" role="img" aria-label="Вид на территорию гостевого дома ALMIRI у Азовского моря в Ейске"></div>
+        <div class="hero-bg" id="heroBg" role="img" aria-label="Вид на Азовское море у гостевого дома ALMIRI в Ейске"></div>
+        <div class="hero-shimmer"></div>
         <div class="hero-inner">
             <h1 class="hero-banner-title">
                 Премиальный отдых <br /><em>у Азовского моря</em>
             </h1>
             <div class="hero-geo">
-                <span>📍</span> Первая береговая линия • Ейск
+                <span class="pulse-dot"></span>
+                Первая береговая линия • Ейск
             </div>
         </div>
     </section>
@@ -1243,31 +1427,43 @@
                         Смотреть дома
                     </a>
                 </div>
+                <div class="hero-status">
+                    <span class="pulse-dot green"></span>
+                    Отвечаем в WhatsApp обычно в течение 5–10 минут
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- ПРЕИМУЩЕСТВА -->
+    <!-- ПРЕИМУЩЕСТВА С ЗОЛОТЫМИ SVG-ИКОНКАМИ -->
     <section class="perks-bar" aria-label="Преимущества отдыха">
         <div class="container">
             <div class="perks-grid">
                 <div class="perk-card reveal">
-                    <div class="perk-icon">🌊</div>
+                    <div class="perk-icon">
+                        <svg viewBox="0 0 24 24"><path d="M2 16c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 5 0"/><path d="M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 5-2 5 0"/><circle cx="12" cy="8" r="4"/></svg>
+                    </div>
                     <h3>Первая линия</h3>
                     <p>До тёплого Азовского моря и пляжа буквально пара минут неспешной прогулки.</p>
                 </div>
                 <div class="perk-card reveal">
-                    <div class="perk-icon">🏡</div>
+                    <div class="perk-icon">
+                        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+                    </div>
                     <h3>Приватность и тишина</h3>
                     <p>Закрытая ухоженная территория для спокойного семейного отдыха без суеты.</p>
                 </div>
                 <div class="perk-card reveal">
-                    <div class="perk-icon">🚗</div>
+                    <div class="perk-icon">
+                        <svg viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M5 12h14"/></svg>
+                    </div>
                     <h3>Своя парковка</h3>
                     <p>Удобные парковочные места для гостей, приезжающих на собственном автомобиле.</p>
                 </div>
                 <div class="perk-card reveal">
-                    <div class="perk-icon">✨</div>
+                    <div class="perk-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg>
+                    </div>
                     <h3>Свежий интерьер</h3>
                     <p>Современный ремонт, кондиционеры, быстрый Wi-Fi и продуманный комфорт.</p>
                 </div>
@@ -1281,7 +1477,7 @@
             <div class="section-head reveal">
                 <span>ФОРМАТЫ ОТДЫХА</span>
                 <h2>Выберите свой дом у моря</h2>
-                <p>Нажмите на любое фото, чтобы открыть полноэкранную галерею и рассмотреть детали интерьера.</p>
+                <p>Наведите на миниатюры для быстрого просмотра или нажмите на фото, чтобы открыть полноэкранную галерею.</p>
             </div>
 
             <!-- ДОМ №1 -->
@@ -1289,7 +1485,10 @@
                 <div class="house-gallery-wrap">
                     <div class="gallery-main" data-open-lightbox="house1" data-index="0">
                         <img src="vista.jpg" alt="Дом №1 в ALMIRI Ейск — внешний вид и территория" loading="eager" />
-                        <span class="gallery-badge">🔍 Все фото (8)</span>
+                        <span class="gallery-badge">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                            Все фото (8)
+                        </span>
                     </div>
                     <div class="house-gallery">
                         <img src="vista.jpg" alt="Территория у Дома №1 в гостевом доме ALMIRI" class="active-thumb" data-gallery="house1" data-index="0" loading="lazy" decoding="async" />
@@ -1319,7 +1518,10 @@
                             <h4>4 000 – 6 000 ₽</h4>
                             <small>Зависит от сезона и количества дней</small>
                         </div>
-                        <a href="https://wa.me/79184588523?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%94%D0%BE%D0%BC%20%E2%84%961%20(%D0%B4%D0%BE%206%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9)%20%D0%B2%20ALMIRI." target="_blank" rel="noopener noreferrer" class="wa-link">Уточнить даты</a>
+                        <div class="price-actions">
+                            <button type="button" class="calc-trigger-btn" data-select-house="Дом №1 (до 6 гостей)">Рассчитать</button>
+                            <a href="https://wa.me/79184588523?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%94%D0%BE%D0%BC%20%E2%84%961%20(%D0%B4%D0%BE%206%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9)%20%D0%B2%20ALMIRI." target="_blank" rel="noopener noreferrer" class="wa-link">Уточнить даты</a>
+                        </div>
                     </div>
                 </div>
             </article>
@@ -1329,7 +1531,10 @@
                 <div class="house-gallery-wrap">
                     <div class="gallery-main" data-open-lightbox="house2" data-index="0">
                         <img src="Терасса 5.jpg" alt="Терраса для отдыха в Доме №2 гостевого дома ALMIRI" loading="lazy" decoding="async" />
-                        <span class="gallery-badge">🔍 Все фото (10)</span>
+                        <span class="gallery-badge">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+                            Все фото (10)
+                        </span>
                     </div>
                     <div class="house-gallery">
                         <img src="Терасса 5.jpg" alt="Уютная терраса Дома №2 в ALMIRI" class="active-thumb" data-gallery="house2" data-index="0" loading="lazy" decoding="async" />
@@ -1361,17 +1566,74 @@
                             <h4>3 500 – 5 500 ₽</h4>
                             <small>Зависит от сезона и количества дней</small>
                         </div>
-                        <a href="https://wa.me/79184588523?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%94%D0%BE%D0%BC%20%E2%84%962%20(%D0%B4%D0%BE%204%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9)%20%D0%B2%20ALMIRI." target="_blank" rel="noopener noreferrer" class="wa-link">Забронировать</a>
+                        <div class="price-actions">
+                            <button type="button" class="calc-trigger-btn" data-select-house="Дом №2 (до 4 гостей)">Рассчитать</button>
+                            <a href="https://wa.me/79184588523?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%94%D0%BE%D0%BC%20%E2%84%962%20(%D0%B4%D0%BE%204%20%D0%B3%D0%BE%D1%81%D1%82%D0%B5%D0%B9)%20%D0%B2%20ALMIRI." target="_blank" rel="noopener noreferrer" class="wa-link">Забронировать</a>
+                        </div>
                     </div>
                 </div>
             </article>
         </div>
     </section>
 
+    <!-- ИНТЕРАКТИВНЫЕ СЦЕНАРИИ ОТДЫХА -->
+    <section class="section" id="atmosphere" style="padding-top: 10px;">
+        <div class="container">
+            <div class="section-head reveal">
+                <span>ЛОКАЦИЯ И КОМФОРТ</span>
+                <h2>Всё для спокойного отдыха в Ейске</h2>
+            </div>
+
+            <div class="atmosphere-box reveal">
+                <div class="tabs-nav" role="tablist">
+                    <button type="button" class="tab-btn active" data-tab="beach">Море и пляж</button>
+                    <button type="button" class="tab-btn" data-tab="territory">Территория и вечера</button>
+                    <button type="button" class="tab-btn" data-tab="family">Отдых с детьми</button>
+                </div>
+
+                <div class="tab-panel active" id="tab-beach">
+                    <div>
+                        <h3>Первая береговая линия Азовского моря</h3>
+                        <p>Вы выходите за калитку — и через пару минут уже слышите шум прибоя. Не нужно тратить время на дорогу или поиск парковки у пляжа: можно вернуться в дом в любое время дня, отдохнуть в прохладе и снова пойти к морю на закат.</p>
+                    </div>
+                    <div class="tab-highlights">
+                        <div class="tab-highlight-item"><span>✓</span> Несколько минут пешком до берега</div>
+                        <div class="tab-highlight-item"><span>✓</span> Тёплое море и пологий вход в воду</div>
+                        <div class="tab-highlight-item"><span>✓</span> Морской бриз прямо на территории</div>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="tab-territory">
+                    <div>
+                        <h3>Тишина, приватность и уютные вечера</h3>
+                        <p>Закрытая ухоженная территория создана для тех, кто устал от городского шума и многолюдных отелей. Утром приятно выпить кофе на свежем воздухе, а вечером — собраться семьёй за ужином в спокойной атмосфере.</p>
+                    </div>
+                    <div class="tab-highlights">
+                        <div class="tab-highlight-item"><span>✓</span> Собственная уютная терраса и зона отдыха</div>
+                        <div class="tab-highlight-item"><span>✓</span> Парковочные места для гостей</div>
+                        <div class="tab-highlight-item"><span>✓</span> Радушные хозяева всегда на связи</div>
+                    </div>
+                </div>
+
+                <div class="tab-panel" id="tab-family">
+                    <div>
+                        <h3>Продумано для семей с детьми</h3>
+                        <p>Ейск и Азовское море традиционно выбирают для семейных каникул. В наших домах есть полноценная кухня для приготовления домашней еды, кондиционеры, стабильный Wi-Fi и безопасная закрытая территория.</p>
+                    </div>
+                    <div class="tab-highlights">
+                        <div class="tab-highlight-item"><span>✓</span> Оборудованная кухня и обеденная зона</div>
+                        <div class="tab-highlight-item"><span>✓</span> Идеальная чистота и свежий ремонт</div>
+                        <div class="tab-highlight-item"><span>✓</span> Удобное размещение от 2 до 6 человек</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- БЫСТРЫЙ РАСЧЁТ ОТДЫХА -->
     <section class="section" id="booking" style="padding-top: 10px;">
         <div class="container">
-            <div class="booking-card reveal">
+            <div class="booking-card reveal" id="bookingCard">
                 <div class="booking-header">
                     <span>БЫСТРАЯ ЗАЯВКА</span>
                     <h2>Рассчитайте отдых и проверьте даты</h2>
@@ -1407,8 +1669,8 @@
                     </a>
                 </div>
                 <div class="booking-summary" id="bookingSummary">
-                    <span>Выберите даты заезда и выезда для расчёта длительности</span>
-                    <span>Ориентир: <strong>4 000 – 6 000 ₽ / сутки</strong></span>
+                    <span>Укажите даты заезда и выезда для расчёта длительности</span>
+                    <span>Тариф: <strong>4 000 – 6 000 ₽ / сутки</strong></span>
                 </div>
             </div>
         </div>
@@ -1510,10 +1772,22 @@
         <p>Приём звонков и сообщений: 09:00 – 19:00</p>
 
         <div class="footer-actions">
-            <a href="tel:+79184588523" class="footer-chip">📞 +7 (918) 458-85-23</a>
-            <a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" class="footer-chip">💬 Написать в WhatsApp</a>
-            <button type="button" class="footer-chip" id="copyAddressBtn">📋 Скопировать адрес</button>
-            <a href="https://yandex.ru/maps/?text=Ейск%2C%20Морская%20улица%2C%20236" target="_blank" rel="noopener noreferrer" class="footer-chip">🗺️ Открыть на карте</a>
+            <a href="tel:+79184588523" class="footer-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +7 (918) 458-85-23
+            </a>
+            <a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" class="footer-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                Написать в WhatsApp
+            </a>
+            <button type="button" class="footer-chip" id="copyAddressBtn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Скопировать адрес
+            </button>
+            <a href="https://yandex.ru/maps/?text=Ейск%2C%20Морская%20улица%2C%20236" target="_blank" rel="noopener noreferrer" class="footer-chip">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Открыть на карте
+            </a>
         </div>
 
         <div class="footer-line"></div>
@@ -1521,9 +1795,9 @@
     </div>
 </footer>
 
-<!-- Плавающая кнопка WhatsApp -->
-<a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Написать в WhatsApp">
-    <span>💬</span>
+<!-- Умная плавающая кнопка WhatsApp -->
+<a href="https://wa.me/79184588523" target="_blank" rel="noopener noreferrer" class="floating-wa" id="floatingWa" aria-label="Написать в WhatsApp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
     <span class="btn-label">Написать в WhatsApp</span>
 </a>
 
@@ -1538,10 +1812,23 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Эффект шапки при скролле
+    // 1. Эффект шапки, мягкий параллакс и умная кнопка WhatsApp при скролле
     const header = document.getElementById('siteHeader');
+    const heroBg = document.getElementById('heroBg');
+    const floatingWa = document.getElementById('floatingWa');
+    const footer = document.getElementById('contacts');
+
     window.addEventListener('scroll', () => {
-        header.classList.toggle('scrolled', window.scrollY > 30);
+        const y = window.scrollY;
+        header.classList.toggle('scrolled', y > 30);
+
+        if (heroBg && y < 900) {
+            heroBg.style.transform = `translateY(${y * 0.18}px) scale(1.04)`;
+        }
+
+        const footerTop = footer.getBoundingClientRect().top;
+        const showFloating = y > 520 && footerTop > window.innerHeight - 60;
+        floatingWa.classList.toggle('visible', showFloating);
     }, { passive: true });
 
     // 2. Мобильное меню
@@ -1561,24 +1848,40 @@ document.addEventListener('DOMContentLoaded', () => {
     burgerBtn.addEventListener('click', () => toggleDrawer());
     drawerLinks.forEach(link => link.addEventListener('click', () => toggleDrawer(false)));
 
-    // 3. Плавное появление блоков при прокрутке (IntersectionObserver)
+    // 3. Каскадное появление блоков при прокрутке
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
+            entries.forEach((entry, i) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
+                    setTimeout(() => {
+                        entry.target.classList.add('is-visible');
+                    }, (i % 4) * 75);
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
         revealEls.forEach(el => observer.observe(el));
     } else {
         revealEls.forEach(el => el.classList.add('is-visible'));
     }
 
-    // 4. Галерея домов + продвинутый лайтбокс со стрелками и свайпами
+    // 4. Интерактивные вкладки в блоке «Локация и комфорт»
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = `tab-${btn.dataset.tab}`;
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabPanels.forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(targetId)?.classList.add('active');
+        });
+    });
+
+    // 5. Галерея домов (предпросмотр при наведении + полноэкранный лайтбокс по клику)
     const galleries = {
         house1: Array.from(document.querySelectorAll('img[data-gallery="house1"]')),
         house2: Array.from(document.querySelectorAll('img[data-gallery="house2"]'))
@@ -1622,7 +1925,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateLightbox();
     }
 
-    // Клик по главному фото открывает лайтбокс на текущем кадре
     document.querySelectorAll('.gallery-main').forEach(mainBox => {
         mainBox.addEventListener('click', () => {
             const key = mainBox.dataset.openLightbox;
@@ -1631,23 +1933,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Клик по миниатюре меняет главное фото (повторный клик открывает лайтбокс)
     Object.keys(galleries).forEach(key => {
         const houseCard = document.querySelector(`[data-house="${key}"]`);
         const mainBox = houseCard.querySelector('.gallery-main');
         const mainImg = mainBox.querySelector('img');
 
-        galleries[key].forEach((thumb, idx) => {
-            thumb.addEventListener('click', () => {
-                if (thumb.classList.contains('active-thumb')) {
-                    openLightbox(key, idx);
-                    return;
-                }
-                galleries[key].forEach(t => t.classList.remove('active-thumb'));
-                thumb.classList.add('active-thumb');
+        function activatePreview(thumb, idx) {
+            if (thumb.classList.contains('active-thumb')) return;
+            galleries[key].forEach(t => t.classList.remove('active-thumb'));
+            thumb.classList.add('active-thumb');
+            mainBox.classList.add('switching');
+            setTimeout(() => {
                 mainImg.src = thumb.src;
                 mainImg.alt = thumb.alt;
                 mainBox.dataset.index = String(idx);
+                mainBox.classList.remove('switching');
+            }, 120);
+        }
+
+        galleries[key].forEach((thumb, idx) => {
+            thumb.addEventListener('mouseenter', () => activatePreview(thumb, idx));
+            thumb.addEventListener('click', () => {
+                activatePreview(thumb, idx);
+                openLightbox(key, idx);
             });
         });
     });
@@ -1666,7 +1974,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'ArrowRight') stepLightbox(1);
     });
 
-    // Свайпы на мобильных в лайтбоксе
     let touchStartX = 0;
     lightbox.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
@@ -1676,13 +1983,14 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Math.abs(diff) > 45) stepLightbox(diff < 0 ? 1 : -1);
     }, { passive: true });
 
-    // 5. Интерактивный калькулятор отдыха + генерация ссылки в WhatsApp
+    // 6. Калькулятор бронирования + быстрый переход из карточек домов
     const calcHouse = document.getElementById('calcHouse');
     const calcIn = document.getElementById('calcIn');
     const calcOut = document.getElementById('calcOut');
     const calcGuests = document.getElementById('calcGuests');
     const calcWaBtn = document.getElementById('calcWaBtn');
     const bookingSummary = document.getElementById('bookingSummary');
+    const bookingCard = document.getElementById('bookingCard');
 
     const today = new Date();
     const tomorrow = new Date(today);
@@ -1732,6 +2040,16 @@ document.addEventListener('DOMContentLoaded', () => {
         calcWaBtn.href = `https://wa.me/79184588523?text=${encodeURIComponent(msg)}`;
     }
 
+    document.querySelectorAll('.calc-trigger-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            calcHouse.value = btn.dataset.selectHouse;
+            updateCalculator();
+            bookingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            bookingCard.classList.add('highlight-pulse');
+            setTimeout(() => bookingCard.classList.remove('highlight-pulse'), 1400);
+        });
+    });
+
     calcIn.addEventListener('change', () => {
         if (calcIn.value) {
             const nextDay = new Date(calcIn.value);
@@ -1747,15 +2065,15 @@ document.addEventListener('DOMContentLoaded', () => {
     [calcHouse, calcOut, calcGuests].forEach(el => el.addEventListener('change', updateCalculator));
     updateCalculator();
 
-    // 6. Копирование адреса в футере
+    // 7. Копирование адреса в футере
     const copyAddressBtn = document.getElementById('copyAddressBtn');
     copyAddressBtn.addEventListener('click', async () => {
         const address = 'Краснодарский край, г. Ейск, Морская улица, 236';
         try {
             await navigator.clipboard.writeText(address);
-            const oldText = copyAddressBtn.textContent;
+            const oldHtml = copyAddressBtn.innerHTML;
             copyAddressBtn.textContent = '✓ Адрес скопирован';
-            setTimeout(() => { copyAddressBtn.textContent = oldText; }, 2200);
+            setTimeout(() => { copyAddressBtn.innerHTML = oldHtml; }, 2200);
         } catch {
             alert(address);
         }
